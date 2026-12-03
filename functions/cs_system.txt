@@ -105,6 +105,7 @@ endfunction()
 # ARGN              --> Sources of a component
 function(COMPONENTS_ADD_COMPONENT_TEST COMPONENT_NAME)
     if (NOT ${COMPONENTS_ENABLE_TESTS})
+        message(STATUS "[COMPONENTS] Tests disabled. Ignoring tests for ${CCR_TARGET_NAME}")
         return()
     endif()
 
@@ -135,6 +136,7 @@ endfunction()
 # ARGN              --> Sources of a component
 function(COMPONENTS_ADD_BENCHMARK COMPONENT_NAME)
     if (NOT ${COMPONENTS_ENABLE_TESTS})
+        message(STATUS "[COMPONENTS] Tests disabled. Ignoring benchmarks for ${CCR_TARGET_NAME}")
         return()
     endif()
 
@@ -147,7 +149,7 @@ function(COMPONENTS_ADD_BENCHMARK COMPONENT_NAME)
     COMPONENTS_CCR_ADD_BENCHMARK(Components-${COMPONENT_NAME} ${TESTING_SOURCES})
 
     # Workaround with function (crutch?)
-    set(COMPONENT_TEST_TARGET TEST_BENCHMARK_Components-${COMPONENT_NAME})
+    set(COMPONENT_TEST_TARGET BENCHMARK_Components-${COMPONENT_NAME})
     target_link_libraries(${COMPONENT_TEST_TARGET} PRIVATE Components-${COMPONENT_NAME})
 
     get_target_property(COMPONENT_MODULE_INCLUDES Components-${COMPONENT_NAME} INCLUDE_DIRECTORIES)

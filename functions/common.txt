@@ -75,6 +75,11 @@ endfunction()
 # ARGN              --> Sources of a test
 function(COMPONENTS_CCR_ADD_TEST CCR_TARGET_NAME ) # Other args is sources for test
 
+    if (NOT ${COMPONENTS_ENABLE_TESTS})
+        message(STATUS "[COMPONENTS] Tests disabled. Ignoring tests for ${CCR_TARGET_NAME}")
+        return()
+    endif()
+
     # Target
     set(CCR_TEST_TARGETNAME TEST_${CCR_TARGET_NAME})
     add_executable(${CCR_TEST_TARGETNAME} ${ARGN})
@@ -123,8 +128,13 @@ endfunction()
 # ARGN              --> Sources of a test
 function(COMPONENTS_CCR_ADD_BENCHMARK CCR_TARGET_NAME )
 
+    if (NOT ${COMPONENTS_ENABLE_TESTS})
+        message(STATUS "[COMPONENTS] Tests disabled. Ignoring benchmarks for ${CCR_TARGET_NAME}")
+        return()
+    endif()
+
     # Target
-    set(CCR_TEST_TARGETNAME TEST_BENCHMARK_${CCR_TARGET_NAME})
+    set(CCR_TEST_TARGETNAME BENCHMARK_${CCR_TARGET_NAME})
     add_executable(${CCR_TEST_TARGETNAME} ${ARGN})
     target_include_directories(${CCR_TEST_TARGETNAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 
