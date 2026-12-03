@@ -114,7 +114,7 @@ function(COMPONENTS_ADD_COMPONENT_TEST COMPONENT_NAME)
         return()
     endif()
 
-    file(GLOB TESTING_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp")
+    file(GLOB_RECURSE TESTING_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.cpp")
     COMPONENTS_CCR_ADD_TEST(Components-${COMPONENT_NAME} ${TESTING_SOURCES})
 
     # Workaround with function (crutch?)
@@ -145,7 +145,7 @@ function(COMPONENTS_ADD_BENCHMARK COMPONENT_NAME)
         return()
     endif()
 
-    file(GLOB TESTING_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/*.cpp")
+    file(GLOB_RECURSE TESTING_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/*.cpp")
     COMPONENTS_CCR_ADD_BENCHMARK(Components-${COMPONENT_NAME} ${TESTING_SOURCES})
 
     # Workaround with function (crutch?)
